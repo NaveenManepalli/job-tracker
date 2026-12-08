@@ -1,7 +1,8 @@
 """Job Tracker - paste a job link, free extraction (no API keys), saves to Excel, dashboard in browser."""
 import os, threading
 from datetime import date, timedelta
-from flask import Flask, jsonify, request, send_from_directory
+import io
+from flask import Flask, jsonify, request, send_file, send_from_directory
 from openpyxl import load_workbook
 import requests
 import extract
@@ -47,6 +48,14 @@ def save(mutator):
 
 @app.get("/")
 def home(): return send_from_directory("static", "index.html")
+
+@app.get("/api/export")
+def export():
+    """Download a copy of the Excel file (read under the lock so it is never half-written)."""
+    with lock, open(XLSX, "rb") as f: data = f.read()
+    name = f"job-applications-{date.today().isoformat()}.xlsx"
+    return send_file(io.BytesIO(data), as_attachment=True, download_name=name,
+                     mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 @app.get("/api/jobs")
 def jobs():

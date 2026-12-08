@@ -45,8 +45,8 @@ td.al{min-width:230px}.ai{width:100%;min-height:34px;padding:4px 10px;font-size:
 a{color:var(--blue-d);font-weight:800}
 .tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(120,100,220,.12);color:#5a4fb8}
 .warn{color:#a35b00;font-weight:900}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.modes{display:flex;gap:8px;margin-bottom:10px}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}@media(max-width:700px){.form{grid-template-columns:1fr}}</style></head><body><main>
-<div class="hero"><div class="logo">💼</div><div><h1>Job Tracker</h1><div class="muted">free · local · no API keys</div></div></div>
+.dl{margin-left:auto;text-decoration:none}.modes{display:flex;gap:8px;margin-bottom:10px}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}@media(max-width:700px){.form{grid-template-columns:1fr}}</style></head><body><main>
+<div class="hero"><div class="logo">💼</div><div><h1>Job Tracker</h1><div class="muted">free · local · no API keys</div></div><a class="btn ghost sm dl" href="/api/export" download>⬇ Download Excel</a></div>
 <div class="modes"><button class="btn ghost sm on" id="mLink" onclick="mode('link')">From link</button><button class="btn ghost sm" id="mMan" onclick="mode('manual')">Enter manually</button></div>
 <div class="bar glass" id="linkBox"><input class="field" id="url" placeholder="Paste a job link (LinkedIn post, careers page, lnkd.in short link…)"><button class="btn" id="add">Add job</button></div>
 <div class="glass form" id="manBox" style="display:none">
