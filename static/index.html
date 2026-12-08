@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Job Tracker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Nunito";src:url("/static/fonts/Nunito.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("/static/fonts/JetBrainsMono.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#2c2a4a;--mutee:#6f6c8f;--soft:#9d9ab8;--brand:#E0B167;--brand-d:#C4934A;--on-brand:#3A2A0A;--gold-l:#FBEBCB;--blue:#1cb0f6;--blue-d:#1487c0;--purple:#b06bf0;--red:#ff4b4b;--orange:#ff9600;
+--glass:rgba(255,255,255,.56);--edge:rgba(255,255,255,.9);--line:rgba(120,110,180,.18);--shadow:0 10px 40px rgba(88,70,160,.12),0 2px 6px rgba(88,70,160,.06);--r:22px;
+--font:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;min-height:100%}
+body{font:600 15px/1.5 var(--font);color:var(--ink);background:#efe9ff;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(38% 34% at 14% 18%,#ffd9ec 0,transparent 70%),radial-gradient(40% 38% at 86% 12%,#cfe6ff 0,transparent 70%),radial-gradient(44% 40% at 78% 88%,#ffe6c7 0,transparent 70%),radial-gradient(40% 40% at 16% 86%,#e2d6ff 0,transparent 70%),linear-gradient(160deg,#f1eaff,#eaf3ff 55%,#fff5e8)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .4 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{max-width:1380px;margin:0 auto;padding:22px max(20px,3vw) 48px}
+h1{margin:0;font-size:clamp(28px,4vw,42px);font-weight:900;letter-spacing:-.01em}
+h2{font-size:20px;font-weight:900;margin:28px 0 10px}
+.muted{color:var(--mutee)}
+.glass{background:var(--glass);border:1.5px solid var(--edge);border-radius:var(--r);box-shadow:var(--shadow);backdrop-filter:blur(22px) saturate(150%)}
+.hero{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--brand);border:2px solid #1b1b1f;box-shadow:0 3px 0 #1b1b1f;display:grid;place-items:center;font-size:22px}
+.bar{display:flex;gap:10px;padding:14px}
+.field,textarea,select{font:600 15px var(--mono);color:var(--ink);border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.8);padding:10px 14px}
+.bar .field{flex:1;min-height:50px}
+select{font:700 13px var(--font);padding:6px 10px;min-height:36px}
+.field:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:16px;font:900 15px var(--font);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;color:var(--on-brand);background:var(--brand);box-shadow:0 4px 0 var(--brand-d);transition:transform .06s,box-shadow .06s,filter .15s}
+.btn:hover{filter:brightness(1.05)}.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--brand-d)}.btn[disabled]{opacity:.45}
+.btn.ghost{background:rgba(255,255,255,.85);color:var(--ink);box-shadow:0 4px 0 rgba(120,110,180,.25)}
+.btn.ghost.on{background:var(--brand);color:var(--on-brand);box-shadow:0 4px 0 var(--brand-d)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:12px;border-radius:12px}
+textarea{width:100%;margin-top:8px;min-height:110px;display:none}
+#msg{margin:10px 2px;min-height:22px;font-weight:800;color:var(--mutee)}#msg.err{color:#b02222}#msg.ok{color:#7a531a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
+.card{padding:14px 16px;border-radius:20px;background:var(--glass);border:1.5px solid var(--edge);box-shadow:var(--shadow)}
+.card b{font-size:30px;font-weight:900;display:block;line-height:1.1}.card span{color:var(--mutee);font-size:13px;font-weight:800}
+.card.hi b{color:var(--brand-d)}
+.wrapt{overflow:auto;padding:6px}
+table{width:100%;border-collapse:separate;border-spacing:0 8px}
+th{color:var(--mutee);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:2px 12px}
+td{padding:11px 12px;vertical-align:top;background:#fff;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+td:first-child{border-left:2px solid var(--line);border-radius:14px 0 0 14px;color:var(--soft);font-weight:800}
+td:last-child{border-right:2px solid var(--line);border-radius:0 14px 14px 0}
+tr.due td{background:var(--gold-l);border-color:rgba(224,177,103,.55)}
+td.al{min-width:230px}.ai{width:100%;min-height:34px;padding:4px 10px;font-size:12px;margin-bottom:6px}td.c1{min-width:190px}td.nw{white-space:nowrap}td.n{max-width:200px;color:var(--mutee);font-size:12.5px}td small{color:var(--mutee)}
+a{color:var(--blue-d);font-weight:800}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(120,100,220,.12);color:#5a4fb8}
+.warn{color:#a35b00;font-weight:900}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.modes{display:flex;gap:8px;margin-bottom:10px}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}@media(max-width:700px){.form{grid-template-columns:1fr}}</style></head><body><main>
+<div class="hero"><div class="logo">💼</div><div><h1>Job Tracker</h1><div class="muted">free · local · no API keys</div></div></div>
+<div class="modes"><button class="btn ghost sm on" id="mLink" onclick="mode('link')">From link</button><button class="btn ghost sm" id="mMan" onclick="mode('manual')">Enter manually</button></div>
+<div class="bar glass" id="linkBox"><input class="field" id="url" placeholder="Paste a job link (LinkedIn post, careers page, lnkd.in short link…)"><button class="btn" id="add">Add job</button></div>
+<div class="glass form" id="manBox" style="display:none">
+ <input class="field" id="f_company" placeholder="Company"><input class="field" id="f_role" placeholder="Role / job title">
+ <input class="field" id="f_location" placeholder="Location (Remote, Chennai…)"><input class="field" id="f_salary" placeholder="Salary / range">
+ <input class="field" id="f_contact" placeholder="Contact email / recruiter"><input class="field" id="f_apply" placeholder="Apply link">
+ <input class="field" id="f_url" placeholder="Post / job page link (optional)"><input class="field" id="f_notes" placeholder="Notes">
+ <button class="btn" id="addMan" style="grid-column:1/-1">Save job</button></div>
+<textarea class="field" id="text" placeholder="Site blocked automatic reading? Paste the job post text here, then click Add job again."></textarea>
+<div id="msg"></div>
+<div class="cards" id="cards"></div>
+<h2>Apply now</h2><div id="queue" class="glass wrapt"></div>
+<h2>All jobs</h2><div class="chips" id="chips"></div><div id="all" class="glass wrapt"></div>
+</main><script>
+let D=null,filter="All";const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const msg=(t,c="")=>{$("msg").textContent=t;$("msg").className=c};
+async function load(){D=await (await fetch("/api/jobs")).json();render()}
+function row(r){const due=D.due.includes(r.id);
+ return `<tr class="${due?"due":""}"><td>${r.id}</td><td class="c1"><b>${esc(r.company)||"—"}</b><br><small>${esc(r.role)}</small></td>
+ <td>${esc(r.location)}<br><small>${esc(r.salary)}</small></td>
+ <td><select onchange="upd(${r.id},{status:this.value})">${D.statuses.map(s=>`<option ${s==r.status?"selected":""}>${s}</option>`).join("")}</select></td>
+ <td class="nw">${esc(r.applied)||"—"}<br><span class="${due?"warn":""}">${r.followup?"follow-up "+esc(r.followup):""}</span></td>
+ <td style="word-break:break-all;max-width:190px">${esc(r.contact)}</td><td class="n">${esc((r.notes||"").slice(0,90))}</td>
+ <td class="al"><input class="field ai" value="${esc(r.apply)}" placeholder="paste apply link" onchange="upd(${r.id},{apply:this.value.trim()})">${r.apply?`<a class="btn sm" href="${esc(r.apply)}" target="_blank">Apply ↗</a> `:""}<a href="${esc(r.url)}" target="_blank">post</a></td></tr>`}
+const tbl=rows=>`<table><tr><th>#</th><th>Company / Role</th><th>Where / Pay</th><th>Status</th><th>Dates</th><th>Contact</th><th>Notes</th><th>Apply link</th></tr>${rows.map(row).join("")||'<tr><td colspan=8>Nothing here.</td></tr>'}</table>`;
+function render(){
+ $("cards").innerHTML=[["Total",D.total],["To Apply",D.counts["To Apply"]],["Applied",D.counts.Applied],["Interview",D.counts.Interview],["Offer",D.counts.Offer],["Applied this week",D.applied_week],["Interview rate",D.interview_rate+"%"]]
+  .map(([a,b])=>`<div class="card ${a=="To Apply"?"hi":""}"><b>${b}</b><span>${a}</span></div>`).join("");
+ const q=D.rows.filter(r=>r.status=="To Apply"||D.due.includes(r.id));$("queue").innerHTML=tbl(q);
+ $("chips").innerHTML=["All",...D.statuses].map(s=>`<button class="btn ghost sm ${s==filter?"on":""}" onclick="filter='${s}';render()">${s}</button>`).join("");
+ $("all").innerHTML=tbl(D.rows.filter(r=>filter=="All"||r.status==filter).slice().reverse())}
+async function upd(id,b){const r=await fetch("/api/jobs/"+id,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+ const j=await r.json();if(!r.ok)msg(j.error,"err");load()}
+$("add").onclick=async()=>{const url=$("url").value.trim();if(!url)return;$("add").disabled=true;msg("Reading the page…");
+ const r=await fetch("/api/jobs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url,text:$("text").value})});
+ const j=await r.json();$("add").disabled=false;
+ if(r.ok){const e=j.extracted;msg(`Saved #${j.id}: ${e.company||"company ?"} — ${e.role||"role ?"} (check details in the table)`,"ok");$("url").value="";$("text").value="";$("text").style.display="none";load()}
+ else{msg(j.error,"err");if(j.needs_text)$("text").style.display="block"}};
+function mode(m){const man=m=="manual";$("linkBox").style.display=man?"none":"flex";$("manBox").style.display=man?"grid":"none";if(man)$("text").style.display="none";
+ $("mLink").classList.toggle("on",!man);$("mMan").classList.toggle("on",man);msg("")}
+$("addMan").onclick=async()=>{const f=k=>$("f_"+k).value.trim();const b={manual:true};["company","role","location","salary","contact","apply","url","notes"].forEach(k=>b[k]=f(k));
+ const r=await fetch("/api/jobs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});const j=await r.json();
+ if(r.ok){msg(`Saved #${j.id}: ${b.company||"?"} — ${b.role||"?"}`,"ok");["company","role","location","salary","contact","apply","url","notes"].forEach(k=>$("f_"+k).value="");load()}else msg(j.error,"err")};
+$("url").addEventListener("keydown",e=>e.key=="Enter"&&$("add").click());load();
+</script></body></html>
